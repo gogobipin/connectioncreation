@@ -1,0 +1,40 @@
+# Deploy the website to cPanel hosting every time something is pushed to main.
+#
+# One-time setup on GitHub (repo → Settings → Secrets and variables → Actions → New repository secret):
+#   FTP_SERVER    Namecheap server hostname, e.g. server123.web-hosting.com
+#                 (shown in Namecheap cPanel's right-hand "General Information" panel; using it
+#                 instead of ftp.yourdomain.com avoids certificate errors with encrypted FTP)
+#   FTP_USERNAME  deploy@connectioncreationtech.com
+#   FTP_PASSWORD  that FTP account's password
+#
+# The deploy@ FTP account's directory is public_html (the main website folder),
+# so files are uploaded to the account's top folder.
+# Only files that changed since the last deploy are uploaded.
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also allows a manual "Run workflow" button on GitHub
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the latest code
+        uses: actions/checkout@v4
+
+      - name: Upload to cPanel over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps        # encrypted FTP; change to "ftp" only if your host doesn't support FTPS
+          server-dir: ./        # the deploy@ FTP account already opens inside public_html
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
