@@ -25,6 +25,9 @@ jobs:
       - name: Get the latest code
         uses: actions/checkout@v4
 
+      - name: Stamp CSS/JS links with this commit (stops browsers using old cached files)
+        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" index.html
+
       - name: Upload to cPanel over FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
