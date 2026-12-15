@@ -1,195 +1,233 @@
 /* =========================================================
    CONNECTION CREATION TECH — SITE SCRIPT
+
    Sections:
-     1. Smooth section navigation
-     2. "Start your project" shortcuts
-     3. Nav bar links + CTA button wiring
-     4. Project form submission (demo/local only)
-     5. Scroll-reactive nav bar (light <-> dark pill)
-     6. Scroll-triggered reveal animations
+     1. Content (services, projects, industries)
+     2. Build the cards on the page
+     3. Project pop-up
+     4. Contact form (demo only — nothing is sent yet)
+     5. Page switching from the top menu
 ========================================================= */
 
+
 /* ---------------------------------------------------------
-   1. SMOOTH SECTION NAVIGATION
+   1. CONTENT
+   Edit these lists to change the cards on the site.
 --------------------------------------------------------- */
 
-function scrollToSection(id) {
-  const section = document.getElementById(id);
-  if (!section) return;
+const services = [
+  {
+    icon: '⌘',
+    title: 'Web Development',
+    text: 'From landing pages to complex web applications, we build fast, responsive websites tailored to your business and technical requirements.'
+  },
+  {
+    icon: '◇',
+    title: 'UI/UX Design',
+    text: 'Clean, intuitive interfaces, wireframes and mockups help you visualize the experience before development begins.'
+  },
+  {
+    icon: '▦',
+    title: 'Software Development',
+    text: 'Custom tools and scalable applications designed to simplify operations and improve your workflow.'
+  },
+  {
+    icon: '✦',
+    title: 'AI Training & Integration',
+    text: 'Explore AI training, intelligent features and automated workflows, alongside AI-assisted development where appropriate.'
+  },
+  {
+    icon: '↗',
+    title: 'SEO & Digital Marketing',
+    text: 'Improve search visibility and grow your online presence through targeted SEO and digital marketing strategies.'
+  },
+  {
+    icon: '◉',
+    title: 'Support & Maintenance',
+    text: 'Ongoing website and software care, security patches, plugin updates, hosting, troubleshooting and monthly support plans—even for existing systems.'
+  },
+  {
+    icon: '▣',
+    title: 'E-commerce',
+    text: 'Build a seamless online shopping experience.'
+  },
+  {
+    icon: '◎',
+    title: 'Technology Consulting',
+    text: 'Identify the right technology for your business goals.'
+  }
+];
 
-  section.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+const projects = [
+  {
+    style: 'hotel',
+    name: 'Himalayan Retreat',
+    type: 'Hotel booking website',
+    text: 'Room listings, availability calendar, booking flow and admin dashboard.'
+  },
+  {
+    style: 'kpi',
+    name: 'Pulse Business',
+    type: 'KPI dashboard',
+    text: 'Revenue tracking, goals, analytics and sample reporting.'
+  },
+  {
+    style: 'shop',
+    name: 'Evergreen Store',
+    type: 'E-commerce platform',
+    text: 'Product catalogue, cart, checkout concept and inventory tools.'
+  },
+  {
+    style: 'restaurant',
+    name: 'Table & Taste',
+    type: 'Restaurant solution',
+    text: 'Digital menu, QR ordering concept and table reservations.'
+  },
+  {
+    style: 'hr',
+    name: 'PeopleFlow',
+    type: 'Employee management',
+    text: 'Attendance, leave requests and employee records.'
+  },
+  {
+    style: 'ai',
+    name: 'AssistIQ',
+    type: 'AI support assistant',
+    text: 'Knowledge-based customer support and automated responses.'
+  }
+];
+
+const industries = [
+  { title: 'Hospitality & tourism', text: 'Direct bookings, travel websites and guest experiences.' },
+  { title: 'Restaurants & cafés',   text: 'Digital menus, ordering and reservations.' },
+  { title: 'Retail & e-commerce',   text: 'Online stores and inventory tools.' },
+  { title: 'NGOs & nonprofits',     text: 'Donation and reporting platforms.' },
+  { title: 'Education',             text: 'Learning platforms and student management.' },
+  { title: 'Professional services', text: 'Client portals, scheduling and business automation.' }
+];
+
+
+/* ---------------------------------------------------------
+   2. BUILD THE CARDS
+--------------------------------------------------------- */
+
+document.getElementById('serviceGrid').innerHTML = services.map(service => `
+  <article class="card">
+    <span class="icon">${service.icon}</span>
+    <h3>${service.title}</h3>
+    <p>${service.text}</p>
+    <a class="textlink" href="#contact">Discuss your needs ↗</a>
+  </article>
+`).join('');
+
+document.getElementById('industryGrid').innerHTML = industries.map(industry => `
+  <article class="card">
+    <h3>${industry.title}</h3>
+    <p>${industry.text}</p>
+  </article>
+`).join('');
+
+document.getElementById('projectGrid').innerHTML = projects.map((project, index) => `
+  <article class="card">
+    <div class="preview ${project.style}">
+      <div class="mini">
+        <strong>${project.name}</strong>
+        <div class="banner">${project.type}</div>
+        <div class="row"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="tag">Proposed in-house concept</div>
+      <h3>${project.type}</h3>
+      <p>${project.text}</p>
+      <button class="textlink" onclick="showProject(${index})">View concept ↗</button>
+    </div>
+  </article>
+`).join('');
+
+
+/* ---------------------------------------------------------
+   3. PROJECT POP-UP
+--------------------------------------------------------- */
+
+function showProject(index) {
+  const project = projects[index];
+  const modal = document.getElementById('modal');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="tag">Proposed concept · Not yet built</div>
+    <h2>${project.name}</h2>
+    <h3>${project.type}</h3>
+    <p>${project.text}</p>
+    <h3>Business challenge</h3>
+    <p>Reduce friction in everyday business operations and improve the experience for customers or staff.</p>
+    <h3>Next steps</h3>
+    <p>Develop a working prototype, test core workflows, capture real screenshots and publish a live demo.</p>
+    <a class="btn" href="#contact" onclick="modal.close()">Discuss a similar project</a>
+  `;
+
+  modal.showModal();
+}
+
+
+/* ---------------------------------------------------------
+   4. CONTACT FORM
+   Demo only: shows a thank-you message but does not send
+   the inquiry anywhere. Connect a form service or email
+   backend here before going live.
+--------------------------------------------------------- */
+
+const projectForm = document.getElementById('projectForm');
+const formSuccess = document.getElementById('formSuccess');
+
+if (projectForm) {
+  projectForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const submitButton = projectForm.querySelector('.form-submit');
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Sending...';
+
+    setTimeout(() => {
+      projectForm.reset();
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send project inquiry <span>&rarr;</span>';
+
+      formSuccess.style.display = 'block';
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 700);
   });
 }
 
+
 /* ---------------------------------------------------------
-   2. "START YOUR PROJECT" SHORTCUT
+   5. PAGE SWITCHING
+   Each menu link (#services, #work, ...) shows only the
+   sections marked with the matching data-page value.
 --------------------------------------------------------- */
 
-function scrollToProject() {
-  const formSection = document.getElementById("project-form");
-  if (!formSection) return;
+const pageNames = ['top', 'services', 'work', 'support', 'industries', 'about', 'packages', 'contact'];
 
-  formSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+function navigatePage() {
+  let page = location.hash.slice(1) || 'top';
+  if (!pageNames.includes(page)) page = 'top';
+
+  // Show the current page's sections, hide the rest
+  document.querySelectorAll('[data-page]').forEach(section => {
+    section.hidden = section.dataset.page !== page;
   });
 
-  // Focus the first field once the scroll has settled.
-  window.setTimeout(() => {
-    const nameField = document.getElementById("name");
-    if (nameField) nameField.focus();
-  }, 700);
+  // Underline the current menu link
+  document.querySelectorAll('header .links a').forEach(link => {
+    if (link.hash === '#' + page) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-/* ---------------------------------------------------------
-   MAIN
---------------------------------------------------------- */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  /* ---- Nav pill links ---- */
-  const navLinks = document.querySelectorAll(".nav-pill a");
-
-  navLinks.forEach(link => {
-    link.addEventListener("click", event => {
-      const target = link.getAttribute("href");
-      if (!target || !target.startsWith("#")) return;
-
-      const section = document.querySelector(target);
-      if (!section) return;
-
-      event.preventDefault();
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  /* ---- "Start your project" buttons (nav CTA + hero CTA) ---- */
-  const projectButtons = document.querySelectorAll(".nav-cta, .btn-primary");
-
-  projectButtons.forEach(button => {
-    button.addEventListener("click", event => {
-      event.preventDefault();
-      scrollToProject();
-    });
-  });
-
-  /* ---- Project inquiry form ---- */
-  const projectForm = document.getElementById("projectForm");
-  const formSuccess = document.getElementById("formSuccess");
-
-  if (projectForm) {
-    projectForm.addEventListener("submit", event => {
-      event.preventDefault();
-
-      const submitButton = projectForm.querySelector(".form-submit");
-      if (!submitButton) return;
-
-      submitButton.disabled = true;
-      submitButton.innerHTML = "Sending...";
-
-      window.setTimeout(() => {
-        projectForm.reset();
-
-        submitButton.disabled = false;
-        submitButton.innerHTML = "Send project inquiry <span>&rarr;</span>";
-
-        if (formSuccess) {
-          formSuccess.style.display = "block";
-          formSuccess.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      }, 700);
-    });
-  }
-
-  /* -------------------------------------------------------
-     5. SCROLL-REACTIVE DARK THEME
-     From the moment the "Driven by innovation..." (#about)
-     section reaches the nav, the page switches to its dark
-     (charcoal) theme — nav, project-form section, and footer
-     all read as one continuous dark block — and it STAYS
-     dark all the way to the bottom of the page. Scrolling
-     back up above #about reverts everything to the light
-     theme. Implemented as a single class on <body> so every
-     themed element (nav, form, WhatsApp widget, etc.) can
-     react to it purely through CSS.
-  ------------------------------------------------------- */
-
-  const navBar = document.getElementById("navBar");
-  const darkSection = document.getElementById("about");
-
-  if (navBar && darkSection) {
-
-    let ticking = false;
-
-    const updateTheme = () => {
-      ticking = false;
-
-      const navHeight = navBar.offsetHeight;
-      const aboutTop = darkSection.getBoundingClientRect().top;
-
-      // Once the top of #about has scrolled up to (or past) the
-      // bottom edge of the nav, we're "inside or past" the dark
-      // zone — and since nothing later resets it, dark stays on
-      // through the form section and footer below.
-      const isDark = aboutTop <= navHeight;
-
-      document.body.classList.toggle("is-dark-zone", isDark);
-      navBar.classList.toggle("is-dark", isDark);
-    };
-
-    const requestUpdate = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateTheme);
-      }
-    };
-
-    updateTheme();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-  }
-
-  /* -------------------------------------------------------
-     6. SCROLL-TRIGGERED REVEALS
-     Any element with the `.reveal` class fades and rises into
-     place the first time it crosses into the viewport. Cards
-     that share a grid (.card-grid, .steps) get a light stagger
-     based on their position so the group animates as one wave
-     rather than every card doing its own separate thing.
-     Respects prefers-reduced-motion (handled purely in CSS).
-  ------------------------------------------------------- */
-
-  const revealEls = document.querySelectorAll(".reveal");
-
-  // Stagger siblings that live inside the same grid so they
-  // reveal left-to-right / top-to-bottom instead of in unison.
-  const staggerGroups = document.querySelectorAll("#serviceGrid, #stepsGrid");
-  staggerGroups.forEach(group => {
-    const items = group.querySelectorAll(".reveal");
-    items.forEach((item, i) => {
-      item.style.setProperty("--reveal-delay", `${Math.min(i * 0.08, 0.4)}s`);
-    });
-  });
-
-  if ("IntersectionObserver" in window && revealEls.length) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.15,
-      rootMargin: "0px 0px -8% 0px"
-    });
-
-    revealEls.forEach(el => revealObserver.observe(el));
-  } else {
-    // No IntersectionObserver support — just show everything.
-    revealEls.forEach(el => el.classList.add("is-visible"));
-  }
-
-});
+window.addEventListener('hashchange', navigatePage);
+navigatePage();

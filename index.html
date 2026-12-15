@@ -1,278 +1,419 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connection Creation Tech — Web Design Agency</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connection Creation Tech | Technology that moves business forward</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16 10 6 20 16 30' stroke='%23151917' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 10 34 20 24 30' stroke='%2352794c' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="nav-bar" id="navBar">
-  <div class="nav-inner">
-    <a href="#top" class="site-logo" aria-label="Connection Creation Tech — home">
-      <span class="logo-line1">Connection Creation</span>
-      <span class="logo-line2">Tech</span>
-    </a>
-    <nav class="nav-pill">
-      <a href="#services">Services</a>
-      <a href="#how">Process</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+  <!-- =====================================================
+       HEADER & NAVIGATION
+  ====================================================== -->
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top" aria-label="Connection Creation Tech home">
+        <svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+          <path d="M16 10 6 20 16 30" stroke="#151917" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 10 34 20 24 30" stroke="#52794c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">CONNECTION<br>CREATION <small>TECH</small></span>
+      </a>
+
+      <div class="links" aria-label="Main navigation">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Our work</a>
+        <a href="#industries">Who we help</a>
+        <a href="#about">About</a>
+        <a href="#packages">Packages &amp; FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn" href="#contact">Free consultation ↗</a>
     </nav>
-    <button class="btn-primary">Start your project</button>
-  </div>
-</div>
+  </header>
 
-<header class="wrap hero" id="top">
-  <div>
-    <span class="eyebrow load-in">● Web Design & Development in Nepal</span>
-    <h1 class="load-in">We build websites that<br>build your <span class="accent">business</span>.</h1>
-    <p class="hero-sub load-in">Professional web design, custom web applications, and AI-assisted web development workflows crafted to turn your vision into a high-converting digital experience.</p>
-    <div class="hero-actions load-in">
-      <button class="btn-primary">Start your project</button>
-      <a href="#services" class="btn-ghost">View our services</a>
-    </div>
-  </div>
-</header>
 
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow">Our Arsenal</span>
-        <h2>Digital solutions built for growth</h2>
-      </div>
-      <p class="section-note">We combine solid computer science fundamentals with modern tools to deliver flawless online experiences.</p>
-    </div>
+  <main id="top">
 
-    <div class="card-grid" id="serviceGrid">
-      <div class="service-card reveal">
-        <span class="num">01</span>
-        <h3>Web Development</h3>
-        <p>From simple landing pages to complex web architectures, we build fast, responsive websites tailored to your specific technical requirements.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="num">02</span>
-        <h3>UI/UX Design</h3>
-        <p>Clean, modern, and intuitive interfaces. We design wireframes and mockups so you know exactly how the site looks before we write a single line of code.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="num">03</span>
-        <h3>Software Development</h3>
-        <p>Scalable, robust software solutions tailored to your business operations. We build custom tools and applications designed to optimize your workflow.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="num">04</span>
-        <h3>AI Training and Integration</h3>
-        <p>We leverage cutting-edge AI tools during development to write cleaner code, deploy faster, and integrate smart features into your final product.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="num">05</span>
-        <h3>SEO & Digital Marketing</h3>
-        <p>Drive organic traffic and grow your brand online. We implement targeted SEO strategies and marketing campaigns to ensure high search visibility.</p>
-      </div>
-      <div class="service-card reveal">
-        <span class="num">06</span>
-        <h3>Support & Maintenance</h3>
-        <p>Security patches, plugin updates, and fast hosting. We offer monthly retainers to ensure your site stays online and performs at its best.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow">The Process</span>
-        <h2>Four steps to launch</h2>
-      </div>
-      <p class="section-note">A transparent, structured workflow from our first call to your website going live.</p>
-    </div>
-
-    <div class="steps" id="stepsGrid">
-      <div class="step reveal">
-        <div class="step-num">01</div>
-        <h4>Discovery</h4>
-        <p>We discuss your goals, target audience, and feature requirements to outline the perfect technical strategy.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">02</div>
-        <h4>Wireframing</h4>
-        <p>We design the layout and user journey visually, ensuring every page is optimized for conversions before development begins.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">03</div>
-        <h4>Development</h4>
-        <p>Our team builds your site using modern coding standards, ensuring it is fast, mobile-friendly, and highly secure.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">04</div>
-        <h4>Launch & Support</h4>
-        <p>We push your site live, test it across all devices, and provide ongoing technical support as your business scales.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="inverted" id="about">
-  <div class="wrap">
-    <div class="reveal">
-      <h2>Driven by <span class="accent_2">innovation</span> and modern tech.</h2>
-      <p style="margin-top:24px;">Connection Creation Web was founded on the idea that great design requires flawless execution. We merge deep technical knowledge with creative strategy to build websites that don't just look good, but perform exceptionally under pressure.</p>
-    </div>
-    <div class="reveal">
-      <div class="inverted-card">
-        <span class="mono-label">WHO WE WORK WITH</span>
-        <p>Startups, local businesses, and established enterprises looking to upgrade their digital presence and streamline their online operations.</p>
-      </div>
-      <div class="inverted-card">
-        <span class="mono-label">OUR APPROACH</span>
-        <p>We prioritize clean code architectures, fast load times, and scalable frameworks so your site grows seamlessly alongside your company.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="project-form-section" id="project-form">
-  <div class="wrap">
-    <div class="project-form-header reveal">
-      <div>
-        <span class="section-eyebrow">Start a Project</span>
-        <h2>Let's build something<br><span>great together.</span></h2>
-      </div>
-      <p>
-        Tell us a little about your project, and we'll get back to you
-        with the next steps.
-      </p>
-    </div>
-
-    <form class="project-form reveal" id="projectForm">
-      <div class="form-grid">
-
-        <div class="form-field">
-          <label for="name">Your name</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            placeholder="John Doe"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="email">Email address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="you@example.com"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="company">Company / Organization</label>
-          <input
-            type="text"
-            id="company"
-            name="company"
-            placeholder="Your company"
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="service">What do you need?</label>
-          <select id="service" name="service" required>
-            <option value="" disabled selected>Select a service</option>
-            <option value="web-design">Web Design</option>
-            <option value="web-development">Web Development</option>
-            <option value="ecommerce">E-commerce</option>
-            <option value="cms">CMS / WordPress</option>
-            <option value="web-application">Custom Web Application</option>
-            <option value="maintenance">Website Maintenance</option>
-            <option value="other">Something else</option>
-          </select>
-        </div>
-
-        <div class="form-field full">
-          <label for="message">Tell us about your project</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="6"
-            placeholder="What are you looking to build?"
-            required
-          ></textarea>
-        </div>
-
-      </div>
-
-      <div class="form-bottom">
-        <p>We usually respond within 1–2 business days.</p>
-
-        <button type="submit" class="form-submit">
-          Send project inquiry
-          <span>→</span>
-        </button>
-      </div>
-
-      <div class="form-success" id="formSuccess">
-        <strong>Thanks! Your inquiry has been received.</strong>
-        <span>We'll be in touch soon.</span>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- WhatsApp chat widget -->
-<a href="https://wa.me/9779800000000"
-   target="_blank"
-   rel="noopener"
-   class="whatsapp-widget"
-   aria-label="Chat with us on WhatsApp">
-  <span class="whatsapp-banner">Let's chat!</span>
-  <span class="whatsapp-bubble">
-    <svg viewBox="0 0 32 32" width="30" height="30" fill="#ffffff">
-      <path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.65 4.47 1.78 6.31L4 29l7.86-1.75A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15S22.63 3 16.004 3Zm6.94 16.6c-.29.82-1.44 1.5-2.36 1.7-.63.13-1.45.24-4.22-.91-3.54-1.47-5.82-5.03-6-5.27-.18-.24-1.43-1.9-1.43-3.62s.9-2.57 1.22-2.92c.29-.32.63-.4.85-.4.21 0 .43 0 .61.01.2.01.46-.08.72.55.29.7.99 2.42 1.07 2.6.08.18.14.39.03.63-.11.24-.17.39-.34.6-.17.2-.36.45-.51.6-.17.17-.35.35-.15.69.2.34.87 1.44 1.87 2.34 1.29 1.15 2.37 1.51 2.71 1.68.34.17.54.14.74-.08.2-.23.87-1.02 1.1-1.37.23-.35.46-.29.76-.17.32.11 2.02.95 2.37 1.12.34.17.57.26.65.4.09.15.09.85-.2 1.67Z"/>
-    </svg>
-  </span>
-</a>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-top">
-      <div>
-        <h3>Let's build it.</h3>
-        <a class="foot-email" href="mailto:hello@connectioncreationtech.com">hello@connectioncreationtech.com</a>
-      </div>
-      <div class="foot-cols">
+    <!-- =====================================================
+         HOME
+    ====================================================== -->
+    <div class="hero" data-page="top">
+      <div class="wrap">
         <div>
-          <span class="label">Reach us</span>
-          <a href="#contact">Project Inquiries</a><br>
-          <a href="https://maps.google.com/?q=Pokhara,Nepal" target="_blank" rel="noopener">Pokhara, Nepal</a>
+          <h1>Technology that moves your <span>business forward.</span></h1>
+          <p class="lead">We build, maintain and improve websites, custom software and digital solutions. From your first launch to everyday updates and future growth, we are here to support your business for the long haul.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Get a free consultation ↗</a>
+            <a class="btn alt" href="#work">Explore our work</a>
+          </div>
         </div>
-        <div>
-          <span class="label">Our Services</span>
-          <a href="#services">Web Design</a><br>
-          <a href="#services">Web Development</a><br>
-          <a href="#services">Site Maintenance</a>
-        </div>
+        <div class="hero-space" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Connection Creation <span class="logo-line-footer">Tech</span></span>
-      <span>Pokhara, Nepal</span>
+
+    <div class="trust" data-page="top">
+      <div class="wrap">
+        <span>✓ Business-first approach</span>
+        <span>✓ Custom digital solutions</span>
+        <span>✓ Local roots, global outlook</span>
+        <span>✓ Ongoing maintenance &amp; support</span>
+      </div>
     </div>
-  </div>
-</footer>
 
-<script src="script.js" defer></script>
+    <section data-page="top">
+      <div class="wrap">
+        <div class="eyebrow">Explore Connection Creation Tech</div>
+        <h2>Build. Maintain. Grow.</h2>
+        <p class="lead">Find the right solution for your business, wherever you are in your technology journey.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Our services</h3>
+            <p>Websites, software, design, AI and more.</p>
+            <a class="textlink" href="#services">Explore services ↗</a>
+          </article>
+          <article class="card">
+            <h3>Ongoing support</h3>
+            <p>Keep your existing technology secure, updated and working for you.</p>
+            <a class="textlink" href="#support">Explore support ↗</a>
+          </article>
+          <article class="card">
+            <h3>Our work</h3>
+            <p>Explore our proposed in-house project concepts.</p>
+            <a class="textlink" href="#work">Explore projects ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
+
+    <!-- =====================================================
+         SERVICES  (cards are filled in by script.js)
+    ====================================================== -->
+    <section id="services" data-page="services">
+      <div class="wrap">
+        <div class="eyebrow">01 / What we do</div>
+        <h2>Everything your business needs to thrive digitally.</h2>
+        <p class="lead">Whether you need something built from scratch or help maintaining an existing system, we offer practical technology solutions and ongoing support as your business grows.</p>
+        <div class="grid" id="serviceGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ONGOING SUPPORT  (linked from the home page cards)
+    ====================================================== -->
+    <section class="soft" id="support" data-page="support">
+      <div class="wrap">
+        <div class="eyebrow">Beyond the launch / Ongoing support</div>
+        <h2>We don't just build it. We help you keep it growing.</h2>
+        <p class="lead">Technology needs care long after it goes live. Whether we built your website or software or you already have a system in place, our goal is to become a dependable partner you can turn to as your needs change.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">↻</span>
+            <h3>Maintenance &amp; updates</h3>
+            <p>Regular software updates, website content changes, compatibility checks and everyday upkeep.</p>
+          </article>
+          <article class="card">
+            <span class="icon">◇</span>
+            <h3>Security &amp; reliability</h3>
+            <p>Agreed security checks, backup arrangements, performance reviews and help resolving technical issues.</p>
+          </article>
+          <article class="card">
+            <span class="icon">↗</span>
+            <h3>Continuous improvements</h3>
+            <p>New features, design refinements, integrations and practical advice as your business grows.</p>
+          </article>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#contact">Discuss ongoing support ↗</a>
+        </div>
+        <p class="note">Support plans are tailored to your systems, priorities and agreed service scope.</p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         OUR WORK  (project cards are filled in by script.js)
+    ====================================================== -->
+    <section class="soft projects" id="work" data-page="work">
+      <div class="wrap">
+        <div class="eyebrow">02 / Our capabilities</div>
+        <h2>Innovation in action.</h2>
+        <p class="lead">Explore proposed in-house projects designed to demonstrate how technology can solve real business challenges.</p>
+        <div class="grid" id="projectGrid"></div>
+        <p class="note">Prototype portfolio: all six projects below are proposed concepts, not completed client work. Replace these previews with actual builds and live demos before publishing.</p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         WHO WE HELP  (industry cards are filled in by script.js)
+    ====================================================== -->
+    <section id="industries" data-page="industries">
+      <div class="wrap">
+        <div class="eyebrow">03 / Who we help</div>
+        <h2>Solutions shaped around your industry.</h2>
+        <p class="lead">Whatever your industry, we’re here to help you build, maintain and improve the technology your business depends on. From small businesses to growing organizations, we provide solutions and ongoing support tailored to your needs.</p>
+        <div class="grid" id="industryGrid"></div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+    <section class="dark" data-page="about">
+      <div class="wrap">
+        <div class="eyebrow">04 / Why Connection Creation Tech</div>
+        <h2>A technology partner, not just a developer.</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Business-first thinking</h3>
+            <p>We start with the problem you want to solve, not a list of technologies.</p>
+          </div>
+          <div class="card">
+            <h3>Transparent collaboration</h3>
+            <p>Clear scope, milestones and communication throughout your project.</p>
+          </div>
+          <div class="card">
+            <h3>Here for the long haul</h3>
+            <p>Our relationship does not have to end at launch. We help maintain, improve and adapt your technology as your business evolves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-page="about">
+      <div class="wrap">
+        <div class="eyebrow">05 / Our process</div>
+        <h2>From idea to long-term success.</h2>
+        <div class="grid steps">
+          <div class="card">
+            <span class="tag">01</span>
+            <h3>Discover</h3>
+            <p>Understand your goals, audience and requirements.</p>
+          </div>
+          <div class="card">
+            <span class="tag">02</span>
+            <h3>Design</h3>
+            <p>Map the experience and create a visual direction.</p>
+          </div>
+          <div class="card">
+            <span class="tag">03</span>
+            <h3>Develop</h3>
+            <p>Build, test and refine your solution.</p>
+          </div>
+          <div class="card">
+            <span class="tag">04</span>
+            <h3>Launch &amp; support</h3>
+            <p>Launch your solution, then agree on ongoing maintenance, updates and improvements that fit your needs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="about" data-page="about">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">06 / About us</div>
+          <h2>Local roots. Global ambition.</h2>
+          <p class="lead">Connection Creation Tech is a Nepal-based technology company focused on connecting businesses with practical digital solutions.</p>
+          <p>Our mission is to make technology accessible, purposeful and valuable for businesses of all sizes. We believe in building lasting relationships, supporting people beyond the initial project and growing alongside the businesses we serve.</p>
+          <a class="btn" href="#contact">Meet with our team</a>
+        </div>
+        <div class="card">
+          <h3>Meet the people behind the technology</h3>
+          <p>Team photography and verified names, roles and biographies to be added before launch.</p>
+          <div class="chips">
+            <span class="chip">Leadership</span>
+            <span class="chip">Development</span>
+            <span class="chip">Design</span>
+          </div>
+          <h3>Our technology toolkit</h3>
+          <p class="note">Add verified frameworks, languages and platforms your team uses.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PACKAGES & FAQ
+    ====================================================== -->
+    <section id="packages" data-page="packages">
+      <div class="wrap">
+        <div class="eyebrow">07 / Project packages</div>
+        <h2>Find the right starting point.</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Business Starter</h3>
+            <div class="price">Request a quote</div>
+            <p>Up to five pages · Mobile-friendly design · Contact form · Basic SEO setup</p>
+            <a class="btn alt" href="#contact">Discuss project</a>
+          </div>
+          <div class="card featured">
+            <span class="tag">Growth package</span>
+            <h3>Business Growth</h3>
+            <div class="price">Request a quote</div>
+            <p>Custom design · CMS · Integrations · Advanced SEO setup</p>
+            <a class="btn" href="#contact">Discuss project</a>
+          </div>
+          <div class="card">
+            <h3>Custom Solutions</h3>
+            <div class="price">Request a quote</div>
+            <p>Custom applications · Dashboards · Databases · Automation</p>
+            <a class="btn alt" href="#contact">Discuss project</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 18px">
+          <span class="tag">Long-term partnership</span>
+          <h3>Ongoing Care &amp; Support</h3>
+          <div class="price">Tailored monthly support</div>
+          <p>For existing and newly built websites and software. Agree on maintenance, updates, troubleshooting and improvements based on your needs.</p>
+          <a class="btn" href="#contact">Discuss a support plan ↗</a>
+        </div>
+
+        <p class="note">Proposed packages; confirm scope and commercial terms internally. Ongoing support is available as a separate, tailored service.</p>
+      </div>
+    </section>
+
+    <section class="soft" data-page="packages">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">08 / FAQ</div>
+          <h2>Good questions. Clear answers.</h2>
+        </div>
+        <div>
+          <details>
+            <summary>How much does a project cost?</summary>
+            <p>Pricing depends on scope, functionality and timeline. We can discuss your requirements and prepare a quote.</p>
+          </details>
+          <details>
+            <summary>Do you work with international businesses?</summary>
+            <p>Our proposed service model supports local and international collaboration.</p>
+          </details>
+          <details>
+            <summary>Can you improve my existing website?</summary>
+            <p>We can review your existing site and discuss redesign, performance and functionality requirements.</p>
+          </details>
+          <details>
+            <summary>Do you provide ongoing support?</summary>
+            <p>Yes. We can arrange ongoing maintenance, content updates, troubleshooting and improvements for websites and software, including systems built by another provider, subject to an initial technical review.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CONTACT  (project inquiry form)
+    ====================================================== -->
+    <section class="project-form-section" id="contact" data-page="contact">
+      <div class="wrap">
+        <div class="project-form-header">
+          <div>
+            <div class="eyebrow">Start a project</div>
+            <h2>Let's build something<br><span>great together.</span></h2>
+          </div>
+          <p>Tell us a little about your project, and we'll get back to you with the next steps.</p>
+        </div>
+
+        <form class="project-form" id="projectForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-field">
+              <label for="company">Company / Organization</label>
+              <input type="text" id="company" name="company" placeholder="Your company">
+            </div>
+
+            <div class="form-field">
+              <label for="service">What do you need?</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="web-design">Web Design</option>
+                <option value="web-development">Web Development</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="cms">CMS / WordPress</option>
+                <option value="web-application">Custom Web Application</option>
+                <option value="maintenance">Website Maintenance</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" rows="6" placeholder="What are you looking to build?" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-bottom">
+            <p>We usually respond within 1–2 business days.</p>
+            <button type="submit" class="form-submit">Send project inquiry <span>→</span></button>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <strong>Thanks! Your inquiry has been received.</strong>
+            <span>We'll be in touch soon.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       WHATSAPP CHAT WIDGET
+  ====================================================== -->
+  <a class="whatsapp-widget" href="https://wa.me/9779800000000" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span class="whatsapp-banner">Let's chat!</span>
+    <span class="whatsapp-bubble">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="#ffffff">
+        <path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.31.65 4.47 1.78 6.31L4 29l7.86-1.75A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15S22.63 3 16.004 3Zm6.94 16.6c-.29.82-1.44 1.5-2.36 1.7-.63.13-1.45.24-4.22-.91-3.54-1.47-5.82-5.03-6-5.27-.18-.24-1.43-1.9-1.43-3.62s.9-2.57 1.22-2.92c.29-.32.63-.4.85-.4.21 0 .43 0 .61.01.2.01.46-.08.72.55.29.7.99 2.42 1.07 2.6.08.18.14.39.03.63-.11.24-.17.39-.34.6-.17.2-.36.45-.51.6-.17.17-.35.35-.15.69.2.34.87 1.44 1.87 2.34 1.29 1.15 2.37 1.51 2.71 1.68.34.17.54.14.74-.08.2-.23.87-1.02 1.1-1.37.23-.35.46-.29.76-.17.32.11 2.02.95 2.37 1.12.34.17.57.26.65.4.09.15.09.85-.2 1.67Z"/>
+      </svg>
+    </span>
+  </a>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer>
+    <div class="wrap">
+      <div>
+        <b>Connection Creation Tech</b><br>
+        Technology that moves business forward. A partner beyond launch.
+      </div>
+      <div>
+        <a href="#services">Services</a> · <a href="#work">Work</a> · <a href="#contact">Contact</a><br>
+        <small>Website redesign concept · Not a published site</small>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================
+       PROJECT POP-UP  (filled in by script.js)
+  ====================================================== -->
+  <dialog id="modal">
+    <button class="close" onclick="modal.close()">Close ×</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
